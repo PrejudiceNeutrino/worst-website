@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>(47) Untitled Document - Copy (2) FINAL final</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='85' font-size='85'>🗑️</text></svg>">
+<style>
+/* Everything is !important. That is how you know it is important. */
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; overflow: hidden; }
+body { font-family: "Comic Sans MS", "Comic Sans", "Chalkboard SE", cursive; font-size: 15px; }
+@media (pointer: fine) { *, *::before, *::after { cursor: none !important; } }
+
+#world {
+  position: fixed; inset: 0; overflow: auto; direction: rtl; /* scrollbar belongs on the left */
+  background-color: #ff0;
+  background-image:
+    repeating-linear-gradient(45deg, #0f0 0 22px, transparent 22px 44px),
+    repeating-linear-gradient(-45deg, #f0f 0 18px, #0ff 18px 36px);
+}
+#world::-webkit-scrollbar { width: 34px; height: 6px; }
+#world::-webkit-scrollbar-track { background: repeating-linear-gradient(#f00 0 20px, #ff0 20px 40px); }
+#world::-webkit-scrollbar-thumb { background: repeating-linear-gradient(#ff0 0 20px, #f00 20px 40px); } /* camouflage */
+#page { direction: ltr; width: 118vw; padding: 10px 60px 200px 25px; transition: transform 4s; }
+
+h1 {
+  font-family: Papyrus, Impact, fantasy; font-size: 92px; line-height: .72; margin: 20px 0; letter-spacing: -7px;
+  background: linear-gradient(90deg, red, orange, yellow, lime, cyan, blue, magenta);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+  -webkit-text-stroke: 1px #000; transform: skew(-14deg) rotate(-2deg);
+}
+h2 { font-family: Impact, fantasy; color: #0f0; background: #f00; text-align: right; transform: rotate(1.5deg); border: 9px ridge #00f; padding: 4px; }
+section { border: 14px outset hotpink; margin: 34px 0 34px 40px; padding: 12px; background: #ffffe0; }
+section:nth-of-type(even) { margin-left: -14px; margin-right: 160px; background: #b8ff9e; border-style: dashed; transform: rotate(-.8deg); }
+section:nth-of-type(3n) { background: #ff8c69; font-family: "Courier New", monospace; }
+p { text-align: justify; line-height: 1.05; }
+.faint { color: #f3f0b8; }
+.tiny { font-size: 6px; }
+.blink { animation: blink 1.6s steps(1) infinite; } /* slow on purpose, see README */
+@keyframes blink { 50% { opacity: .15; } }
+marquee { background: #00f; color: #f00; font-size: 26px; font-weight: bold; }
+
+nav { display: flex; flex-wrap: wrap; gap: 3px; background: #800080; padding: 6px; border: 5px dotted #ff0; }
+nav a { color: #a020f0; background: #7b1fa2; padding: 3px 14px; text-decoration: line-through; transition: transform .25s; }
+nav a:nth-child(odd) { font-size: 27px; transform: rotate(4deg); color: #ffb6c1; }
+nav a:nth-child(3n) { font-size: 8px; }
+a { color: inherit; text-decoration: none; }
+.fake-link { color: blue; text-decoration: underline; }
+
+button { font-family: inherit; border: 5px outset #ccc; background: #ddd; color: #000; padding: 5px 9px; }
+label { display: block; font-weight: bold; }
+.field { border: 3px solid #0aa; margin: 22px 0; padding: 9px; background: #fff; position: relative; }
+.field:nth-child(even) { margin-left: 210px; background: #ffd6f5; }
+.field:nth-child(3n) { transform: rotate(1.4deg); }
+input[type=text] { font-size: 19px; color: #c9c9c9; border: 4px inset #f0f; background: #fff; width: 290px; max-width: 100%; }
+input[type=range] { width: 100%; }
+.msg { color: #ff6f6f; background: #ff4d4d; font-size: 12px; padding: 2px; }
+.msg.ok { color: #b30000; background: #ffb3b3; } /* success is red here */
+
+#osk { display: flex; flex-wrap: wrap; gap: 2px; max-width: 520px; }
+#osk button { width: 36px; padding: 3px 0; }
+#pw { font-size: 22px; min-height: 30px; background: #eee; }
+#letter { font-size: 52px; display: inline-block; width: 74px; text-align: center; background: #000; color: #0f0; }
+#terms { height: 46px; overflow-y: scroll; border: 2px solid; font-size: 9px; background: #eee; color: #aaa; }
+#captcha { display: grid; grid-template-columns: repeat(3, 76px); gap: 2px; }
+#captcha div { height: 76px; font-size: 44px; text-align: center; background: #bcd; }
+#captcha div.on { background: #bce; } /* you can basically tell */
+#big { font-size: 46px; background: #0c0; color: #fff; border: 12px outset #0f0; padding: 22px 60px; }
+#real { border: 0; background: none; font-size: 8px; color: #d9d9c4; padding: 2px; }
+
+#shop { display: flex; gap: 8px; overflow: hidden; }
+.item { flex: 0 0 215px; background: #fff; border: 6px double #f00; padding: 6px; text-align: center; }
+.item b { font-size: 60px; display: block; font-weight: normal; }
+.faq { background: #0ff; border: 2px solid; margin: 2px; padding: 5px; }
+.faq div { display: none; background: #ff0; padding: 6px; }
+.faq.open div { display: block; }
+
+#cursor, .decoy { position: fixed; left: 0; top: 0; z-index: 99999; pointer-events: none; font-size: 30px; will-change: transform; }
+.decoy { opacity: .8; }
+.pop {
+  position: fixed; z-index: 500; width: 350px; max-width: 94vw; background: #fff; border: 11px ridge #f0f; padding: 10px;
+  box-shadow: 16px 16px 0 #0f0, 32px 32px 0 #f00;
+}
+.pop h3 { margin: 0 0 6px; background: linear-gradient(90deg, #00f, #0ff); color: #fff; padding: 4px; }
+.xs { display: flex; gap: 14px; justify-content: flex-end; }
+.xs button { border: 0; background: none; font-size: 15px; color: #999; padding: 3px 6px; }
+#cookies { left: 4vw; right: 4vw; top: 9vh; width: auto; height: 78vh; overflow: auto; z-index: 700; background: #d2a56d; }
+#toggles { columns: 3 190px; font-size: 11px; }
+#toggles label { font-weight: normal; }
+#toasts { position: fixed; top: 0; left: 50%; z-index: 900; width: 330px; pointer-events: none; }
+.toast { background: #333; color: #555; border: 3px solid red; padding: 9px; margin: 3px; font-size: 14px; }
+.toast:nth-child(odd) { background: #ff0; color: #000; }
+.kevin { position: fixed; z-index: 600; width: 235px; background: #e6e6ff; border: 5px groove #00f; padding: 6px; font-size: 12px; }
+.kevin .log { height: 92px; overflow: hidden; background: #fff; display: flex; flex-direction: column; justify-content: flex-end; }
+.kevin input { width: 100% !important; font-size: 12px !important; }
+.crumb { position: fixed; top: -60px; z-index: 650; font-size: 42px; pointer-events: none; animation: fall 4s linear forwards; }
+@keyframes fall { to { transform: translateY(120vh) rotate(500deg); } }
+#session { position: fixed; left: 40px; bottom: 0; z-index: 610; background: #f00; color: #ff0; font-size: 21px; padding: 5px; }
+#volbox { position: fixed; right: 0; top: 38%; z-index: 610; background: #ffa500; padding: 5px; width: 145px; font-size: 11px; transform: rotate(-90deg); }
+#dark { position: fixed; inset: 0; z-index: 800; pointer-events: none; display: none; }
+#loader { position: fixed; inset: 0; z-index: 2000; background: #00a; color: #fff; padding: 9vh 9vw; font: 20px "Courier New", monospace; }
+#bar { height: 40px; border: 4px solid #fff; margin: 20px 0; }
+#bar i { display: block; height: 100%; width: 0; background: #0f0; }
+#final { position: fixed; inset: 0; z-index: 1500; background: #fff; display: none; padding: 9vh 9vw; text-align: center; overflow: auto; }
+#final .cert { border: 22px ridge gold; padding: 30px; font: 24px Papyrus, fantasy; }
+@media (prefers-reduced-motion: reduce) { .blink, .crumb { animation-duration: 12s; } #page { transition: none; } }
+</style>
+</head>
+<body>
+
+<div id="loader">
+  <div>LOADING WEBSITE (this is the good part)</div>
+  <div id="bar"><i></i></div>
+  <div id="loadmsg">Initialising...</div>
+  <p class="tiny">Estimated time remaining: Thursday</p>
+</div>
+
+<div id="world"><div id="page">
+  <marquee scrollamount="19">★ WELCOME ★ YOU ARE VISITOR NUMBER -3 ★ BEST VIEWED IN A DIFFERENT ROOM ★ DO NOT PRESS ANYTHING ★ PRESS EVERYTHING ★</marquee>
+  <nav id="nav">
+    <a>Home</a><a>Not Home</a><a>Back</a><a>Forward (Back)</a><a>Contact Us (Don't)</a><a>Menu</a><a>Menu 2</a><a>Submenu Of Menu</a><a>Untitled</a><a>Log Out</a><a>Log In (Out)</a>
+  </nav>
+
+  <h1>WELCOM TO WEB SITE</h1>
+  <marquee direction="right" scrollamount="3" style="font-size:9px">please enjoy the experience please enjoy the experience please enjoy the experience</marquee>
+
+  <section>
+    <h2>SEARCH OUR SITE</h2>
+    <input type="text" id="search" placeholder="Seacrh" autocomplete="off"> <button id="searchgo">Clear</button>
+    <div id="results" class="faint">0 results for "". Did you mean: no</div>
+    <button id="darkbtn">🌙 Dark mode</button>
+    <button id="lang">🌐 Language: Engl*sh</button>
+  </section>
+
+  <section>
+    <h2>ABOUT US?</h2>
+    <p class="rot">We are a leading provider of solutions. Our solutions solve problems that our solutions have caused. Founded in 1997 and again in 2004, we leverage synergy to synergise leverage, delivering value to stakeholders, steakholders, and a man named Dennis who will not leave.</p>
+    <p class="rot faint">Important safety information and the answer to every question on this website are contained in this paragraph, which we have made this colour for branding reasons.</p>
+    <p>For more information, <span class="fake-link">click here</span>, <span class="fake-link">here</span>, or anywhere except <span class="fake-link">here</span>. <u>This is not a link.</u> <span class="secret">This is.</span></p>
+  </section>
+
+  <section>
+    <h2>HOT DEALS 🔥 (COLD)</h2>
+    <div>🛒 Cart: <span id="cart">2.7</span> items</div>
+    <div id="shop"></div>
+  </section>
+
+  <section>
+    <h2 class="blink">CREATE A ACCOUNT (MANDATORY)</h2>
+    <p>All fields are optional but required. <b>Nothing you enter is sent or saved anywhere</b>, which is the only good decision on this page. Still, don't use your real password.</p>
+
+    <div class="field" id="f-user">
+      <label>Username</label>
+      <input type="text" id="user" autocomplete="off"> <button id="usercheck">Check</button>
+      <div class="msg">Too soon</div>
+    </div>
+
+    <div class="field" id="f-email">
+      <label>E-mail (press when you see your letter)</label>
+      <span id="letter">a</span> <button id="grab">THAT ONE</button> <button id="unmail">Backspace (all)</button>
+      <div>Your e-mail: <b id="email"></b></div>
+      <div class="msg">Needs a thing, an @, a thing, a dot, and a thing</div>
+    </div>
+
+    <div class="field" id="f-pw">
+      <label>Password (displayed publicly for security)</label>
+      <div id="pw"></div>
+      <div id="osk"></div>
+      <div class="msg">Password is bad</div>
+    </div>
+
+    <div class="field" id="f-phone">
+      <label>Phone number (slide to dial) <span class="tiny">windy today</span></label>
+      <input type="range" id="phone" min="0" max="9999999999" value="5000000000">
+      <div id="phoneout" style="font-size:26px">(500) 000-0000</div>
+      <button id="lock">That's my number, quick, lock it</button>
+      <div class="msg">Phone is loose</div>
+    </div>
+
+    <div class="field" id="f-dob">
+      <label>Date of Birth</label>
+      Day: <select id="day"></select> Month: <select id="month"></select><br>
+      Year: <b id="year" style="font-size:30px">1</b> AD
+      <button id="y1">+1</button> <button id="y100">+100 (may explode)</button>
+      <div class="msg">You are too old to use this website</div>
+    </div>
+
+    <div class="field" id="f-country">
+      <label>Country</label>
+      <div id="cq"></div> <button id="cyes">No</button> <button id="cno">Yes</button>
+      <div class="tiny">Button labels are mirrored for our left-handed customers</div>
+      <div class="msg">Stateless</div>
+    </div>
+
+    <div class="field" id="f-captcha">
+      <label>Select all squares containing regret</label>
+      <div id="captcha"></div><button id="verify">Verify humanness</button>
+      <div class="msg">Robot</div>
+    </div>
+
+    <div class="field" id="f-terms">
+      <label>Terms, Conditions &amp; Feelings (read to the end, keep your mouse inside)</label>
+      <div id="terms" tabindex="0"></div>
+      <label><input type="checkbox" id="agree" checked disabled> Uncheck to not disagree to declining to refuse the terms</label>
+      <div class="msg">You have failed to not agree</div>
+    </div>
+
+    <button id="big">SUBMIT</button>
+    <button id="real">cancel (submits)</button>
+    <div id="verdict" style="font-size:20px"></div>
+  </section>
+
+  <section>
+    <h2>FREQUENTLY UNANSWERED QUESTIONS</h2>
+    <div id="faqs"></div>
+  </section>
+
+  <footer>
+    <marquee scrollamount="40" style="font-size:14px"><span class="fake-link">Unsubscribe</span> &nbsp; <span class="fake-link">Privacy</span> &nbsp; <span class="fake-link">Accessibility Statement (lol)</span></marquee>
+    <p class="tiny">© 1997-1996. All rights reversed. To leave this website, close the tab. That part works. We are not monsters.</p>
+  </footer>
+</div></div>
+
+<div id="dark"></div>
+<div id="session">Session expires in <span id="secs">75</span></div>
+<div id="volbox">🔊 Volume (leaks upward)<input type="range" id="vol" min="0" max="100" value="100"></div>
+<div id="toasts"></div>
+<div id="final"></div>
+<div id="cursor">👆</div>
+
+<script>
+"use strict";
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const rnd = n => Math.floor(Math.random() * n), pick = a => a[rnd(a.length)];
+const shuffle = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = rnd(i + 1); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const el = (tag, props = {}, parent) => { const e = Object.assign(document.createElement(tag), props); if (parent) parent.append(e); return e; };
+const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+let started = false, finished = false;
+
+function toast(t) {
+  const e = el("div", { className: "toast", textContent: t }, $("#toasts"));
+  while ($("#toasts").children.length > 5) $("#toasts").firstChild.remove();
+  setTimeout(() => e.remove(), 5000);
+}
+
+/* ---------- sound: quiet, but wrong ---------- */
+let ac;
+function honk() {
+  try {
+    ac = ac || new (window.AudioContext || window.webkitAudioContext)();
+    const o = ac.createOscillator(), g = ac.createGain(), t = ac.currentTime;
+    o.type = "sawtooth"; o.frequency.setValueAtTime(160 + rnd(420), t); o.frequency.linearRampToValueAtTime(70, t + .35);
+    g.gain.setValueAtTime(.05 * $("#vol").value / 100, t); g.gain.linearRampToValueAtTime(0, t + .35);
+    o.connect(g).connect(ac.destination); o.start(t); o.stop(t + .36);
+  } catch (e) { /* silence is also a sound */ }
+}
+document.addEventListener("click", honk);
+setInterval(() => { const v = $("#vol"); v.value = +v.value + 2; }, 300);
+
+/* ---------- cursor that is near your cursor ---------- */
+let mx = innerWidth / 2, my = innerHeight / 2, cx = mx, cy = my;
+const decoys = [];
+document.addEventListener("pointermove", e => { mx = e.clientX; my = e.clientY; });
+if (matchMedia("(pointer: fine)").matches) {
+  for (let i = 0; i < 4; i++) decoys.push(el("div", { className: "decoy", textContent: "👆" }, document.body));
+} else $("#cursor").style.display = "none";
+(function frame(t = 0) {
+  const ox = Math.sin(t / 5200) * 38, oy = Math.cos(t / 4100) * 30;
+  cx += (mx + ox - cx) * .13; cy += (my + oy - cy) * .13;
+  $("#cursor").style.transform = `translate(${cx - 12}px,${cy}px) rotate(${Math.sin(t / 3000) * 50}deg)`;
+  decoys.forEach((d, i) => {
+    const a = t / (2600 + i * 500) + i * 1.6;
+    d.style.transform = `translate(${cx + Math.cos(a) * 150}px,${cy + Math.sin(a) * 150}px)`;
+  });
+  if (darkOn) $("#dark").style.background = `radial-gradient(circle 75px at ${cx}px ${cy + 90}px, transparent 60%, #000 100%)`;
+  requestAnimationFrame(frame);
+})();
+
+/* ---------- scrolling, sort of ---------- */
+$("#world").addEventListener("wheel", e => {
+  if (e.ctrlKey || e.target.closest("#terms")) return;
+  e.preventDefault();
+  const dir = Math.random() < .22 ? -1 : 1;
+  $("#world").scrollTop += e.deltaY * dir * (.3 + Math.random() * 1.5);
+  $("#world").scrollLeft += (Math.random() - .5) * 90;
+}, { passive: false });
+
+/* ---------- buttons that would rather not ---------- */
+function shy(b, lives) {
+  b.addEventListener("pointerenter", () => {
+    if (lives-- <= 0) { b.style.transform = ""; return; }
+    b.style.transition = "transform .12s";
+    b.style.transform = `translate(${rnd(260) - 130}px,${rnd(120) - 60}px)`;
+  });
+}
+
+/* ---------- popups: exactly one X is real ---------- */
+const ADS = [
+  ["📰 NEWSLETTER", "Join 11 other people who regret this. We email hourly, about the emails."],
+  ["🎉 CONGRATULATION", "You are our 1st visitor today and also ever! Your prize is this popup."],
+  ["⭐ RATE US", "Enjoying the website? Please choose between 5 stars and 5 stars."],
+  ["📍 LOCATION", "This website would like to know where you went wrong."],
+  ["🔔 NOTIFICATIONS", "Allow notifications about your notification settings?"],
+  ["📋 QUICK SURVEY", "It takes 45 minutes. Question 1 of 212: why?"],
+  ["💾 UPDATE", "A new version of this popup is available. Closing it will install it."],
+  ["👀 STILL THERE?", "We noticed you stopped having fun. When did it start?"]
+];
+function popup(title, text) {
+  if (!title) [title, text] = pick(ADS);
+  if ($$(".ad").length >= 4) return;
+  const p = el("div", { className: "pop ad" }, document.body);
+  const place = () => { p.style.left = rnd(Math.max(1, innerWidth - 390)) + "px"; p.style.top = rnd(Math.max(1, innerHeight - 260)) + "px"; };
+  place();
+  const xs = el("div", { className: "xs" }, p), real = rnd(4);
+  for (let i = 0; i < 4; i++) {
+    const x = el("button", { textContent: pick(["✕", "×", "✖", "x"]) }, xs);
+    if (i === real) x.dataset.real = 1;
+    x.onclick = () => i === real ? p.remove() : (place(), toast("That was a decorative X."));
+  }
+  el("h3", { textContent: title }, p); el("p", { textContent: text }, p);
+  el("button", { textContent: "YES!!!" }, p).onclick = () => { p.remove(); popup(); toast("Great! Here is another."); };
+  const no = el("button", { textContent: "No, I hate joy and my family", style: "font-size:8px;border:0;background:none;color:#ccc" }, p);
+  no.onclick = () => { p.remove(); toast("Your family has been notified."); };
+}
+
+/* ---------- cookies ---------- */
+const NOUNS = ["Essential", "Non-essential", "Quite essential", "Emotional", "Raisin", "Tracking", "Backtracking", "Oatmeal", "Performance", "Interpretive dance", "Marketing", "Karaoke", "Legacy", "Haunted", "Load-bearing", "Dennis's"];
+function cookies() {
+  if ($("#cookies") || finished) return;
+  const c = el("div", { id: "cookies", className: "pop" }, document.body);
+  el("h3", { textContent: "🍪 WE VALUE YOUR PRIVACY (at $0.0004)" }, c);
+  el("p", { textContent: "We and our 1,847 partners, their partners, and a guy they met use cookies. Please review each one." }, c);
+  const box = el("div", { id: "toggles" }, c), all = [];
+  for (let i = 0; i < 47; i++) {
+    const l = el("label", {}, box), k = el("input", { type: "checkbox", checked: true }, l);
+    l.append(` ${pick(NOUNS)} cookies #${i + 1}`); all.push(k);
+    k.onchange = () => { for (let n = 0; n < 2; n++) { const o = pick(all); if (o !== k) o.checked = !o.checked; } };
+  }
+  const yes = el("button", { textContent: "ACCEPT ALL", style: "font-size:34px;background:#0f0" }, c);
+  yes.onclick = () => {
+    c.remove(); toast("Delivering cookies.");
+    for (let i = 0; i < 22; i++) setTimeout(() => {
+      const k = el("div", { className: "crumb", textContent: "🍪", style: `left:${rnd(96)}vw` }, document.body);
+      setTimeout(() => k.remove(), calm ? 12000 : 4000);
+    }, i * 130);
+  };
+  const no = el("button", { id: "reject", textContent: "reject all", style: "font-size:9px;margin-left:90px" }, c);
+  shy(no, 4);
+  let step = 0;
+  const lines = ["are you sure", "legitimate interest though", "but we already baked them", "fine"];
+  no.onclick = () => { if (step >= lines.length) { c.remove(); toast("Preference saved for up to one minute."); } else no.textContent = lines[step++]; };
+}
+
+/* ---------- Kevin ---------- */
+const KEVIN = ["Hi! I'm Kevin, your assistant!", "Have you tried having a different problem?", "I understand. (I do not.)", "Transferring you to Kevin.", "Hi! I'm Kevin, your assistant!", "Your ticket number is yes.", "Our office hours were 1998.", "Great question! Anyway.", "I've closed your ticket. And one of your tabs, emotionally.", "Kevin is typing...", "Kevin has stopped typing."];
+function kevin() {
+  if ($$(".kevin").length >= 6 || finished) return;
+  const k = el("div", { className: "kevin" }, document.body), n = $$(".kevin").length;
+  k.style.right = (n - 1) * 55 % 600 + "px"; k.style.bottom = (n - 1) * 42 + "px";
+  const top = el("div", { textContent: "💬 Kevin " + n + " " }, k);
+  const log = el("div", { className: "log" }, k);
+  const say = t => { el("div", { textContent: t }, log); while (log.children.length > 7) log.firstChild.remove(); };
+  say(KEVIN[0]);
+  el("button", { textContent: "close Kevin", style: "font-size:9px" }, top).onclick = () => { say("Ow. I'll get my colleague."); kevin(); };
+  const i = el("input", { type: "text", placeholder: "Ask Kevin" }, k);
+  i.addEventListener("keydown", e => { if (e.key === "Enter" && i.value) { say("You: " + pick(["i love this website", "please send more popups", "kevin you are right"])); i.value = ""; setTimeout(() => say(pick(KEVIN)), 900); } });
+  const id = setInterval(() => k.isConnected ? say(pick(KEVIN)) : clearInterval(id), 7000 + rnd(5000));
+}
+
+/* ---------- navigation ---------- */
+$$("#nav a").forEach(a => {
+  a.onclick = () => {
+    $("#nav").replaceChildren(...shuffle([...$("#nav").children]));
+    $("#world").scrollTop = rnd($("#world").scrollHeight);
+    toast(`Navigated to "${a.textContent}". It is here somewhere.`);
+  };
+});
+$$(".fake-link").forEach(a => a.onclick = () => toast("This link is for display purposes only."));
+$(".secret").onclick = () => { toast("You found the only link. It goes to a popup."); popup(); };
+
+/* ---------- search types the next letter along ---------- */
+$("#search").addEventListener("beforeinput", e => {
+  if (!e.data) return;
+  e.preventDefault();
+  const s = $("#search");
+  s.value += [...e.data].map(ch => /[a-y]/i.test(ch) ? String.fromCharCode(ch.charCodeAt(0) + 1) : ch).join("");
+  $("#results").textContent = `${rnd(9e6).toLocaleString()} results for "${s.value}". Showing none. Did you mean: no`;
+});
+$("#searchgo").onclick = () => { $("#search").value = "how to leave website"; toast("Cleared."); };
+
+/* ---------- dark mode ---------- */
+var darkOn = false;
+$("#darkbtn").onclick = () => {
+  darkOn = !darkOn; $("#dark").style.display = darkOn ? "block" : "none";
+  $("#darkbtn").textContent = darkOn ? "🌙 Darker mode" : "🌙 Dark mode";
+  if (darkOn) toast("Dark mode on. The off switch is where you left it.");
+};
+let tilt = 0, flipped = false;
+const pose = () => { $("#page").style.transform = flipped ? "rotate(180deg)" : `rotate(${tilt}deg)`; };
+$("#lang").onclick = () => {
+  if (flipped) return;
+  flipped = true; pose(); toast("Language set to Australian.");
+  setTimeout(() => { flipped = false; pose(); toast("Your free trial of Australian has ended."); }, 9000);
+};
+if (!calm) setInterval(() => { tilt = Math.max(-3, Math.min(3, tilt + Math.random() - .45)); if (!flipped) pose(); }, 9000);
+
+/* ---------- text rots when looked at ---------- */
+$$(".rot").forEach(p => p.addEventListener("pointermove", () => {
+  const a = [...p.textContent], i = rnd(a.length - 1);
+  [a[i], a[i + 1]] = [a[i + 1], a[i]]; p.textContent = a.join("");
+}));
+
+/* ---------- shop ---------- */
+[["🧦", "Sock (left)"], ["🥫", "Beans, pre-owned"], ["🪑", "Chair (photo only)"], ["🐟", "Fish subscription"], ["🚪", "Door, no returns"], ["🧊", "Ice (ships in 6 weeks)"], ["🔋", "Battery (empty)"]].forEach(([e, n]) => {
+  const d = el("div", { className: "item" }, $("#shop")); let price = 9.99;
+  el("b", { textContent: e }, d); el("div", { textContent: n }, d);
+  const p = el("div", { textContent: "$9.99" }, d);
+  d.addEventListener("pointermove", () => { price *= 1.02; p.textContent = "$" + price.toFixed(2); });
+  el("button", { textContent: "Remove from cart (add)" }, d).onclick = () => { $("#cart").textContent = (+$("#cart").textContent * 1.4 - 1.3).toFixed(1); toast(`${n} was almost added.`); };
+});
+setInterval(() => { const s = $("#shop"); if (!s.matches(":hover")) return; s.append(s.firstElementChild); }, 1700); // only moves once you are interested
+
+/* ---------- THE FORM ---------- */
+const ok = {}; // which horrors have been survived
+const NAMES = { user: 1, email: 1, pw: 1, phone: 1, dob: 1, country: 1, captcha: 1, terms: 1 };
+function mark(k, good, text) { ok[k] = good; const m = $(`#f-${k} .msg`); m.textContent = text; m.classList.toggle("ok", good); }
+
+let suggestion = "";
+$("#user").addEventListener("beforeinput", e => {
+  if (!e.data) return;
+  if (Math.random() < .25) { e.preventDefault(); $("#user").value += pick([..."qzxjkw7"]); }
+});
+$("#user").addEventListener("input", () => { if (ok.user) mark("user", false, "You changed. We don't like that."); });
+$("#usercheck").onclick = () => {
+  const v = $("#user").value;
+  if (suggestion && v === suggestion) return mark("user", true, "Error: username is fine");
+  suggestion = `xX_${pick(["moist", "damp", "beige", "lukewarm"])}_${pick(["accountant", "goblin", "dentist", "ottoman"])}_${1000 + rnd(9000)}_Xx`;
+  $("#user").value = suggestion;
+  mark("user", false, `"${v || "nothing"}" is taken by Dennis. We picked a better one. Check it again.`);
+};
+
+const ABC = "abcdefghijklmnopqrstuvwxyz@.", mail = $("#email");
+let li = 0;
+setInterval(() => { li = (li + 1) % ABC.length; $("#letter").textContent = ABC[li]; }, 380);
+$("#grab").onclick = () => {
+  mail.textContent += $("#letter").textContent;
+  const good = /^[a-z.]+@[a-z]+\.[a-z]+$/.test(mail.textContent);
+  mark("email", good, good ? "Error: e-mail accepted" : "Not an e-mail yet. Keep going. Or don't.");
+};
+$("#unmail").onclick = () => { mail.textContent = ""; mark("email", false, "Backspaced."); };
+
+let pw = [];
+const RULES = [
+  [p => p.length >= 6, "Password must be at least 6 characters"],
+  [p => p.some(c => /\d/.test(c)), "Password must contain a number"],
+  [p => p.includes("🦆"), "Password must contain a duck"],
+  [p => !p.includes("e"), "Password must not contain the letter e (it knows what it did)"],
+  [p => p.filter(c => /\d/.test(c)).reduce((a, b) => a + +b, 0) >= 15, "Digits must add up to at least 15"],
+  [p => p.length % 2 === 1, "Password must be odd"]
+];
+function keys() {
+  $("#osk").replaceChildren(...shuffle([..."abcdefghijklmnopqrstuvwxyz0123456789", "🦆", "⌫"]).map(c => {
+    const b = el("button", { textContent: c });
+    b.onclick = () => { c === "⌫" ? pw.pop() : pw.push(c); keys(); judge(); };
+    return b;
+  }));
+}
+function judge() {
+  $("#pw").textContent = pw.join("");
+  const bad = RULES.find(([f]) => !f(pw));
+  mark("pw", !bad, bad ? bad[1] : "Error: password is strong. 3 other users also have it.");
+}
+keys();
+
+const phone = $("#phone"); let locked = false;
+const showPhone = () => { const s = String(phone.value).padStart(10, "0"); $("#phoneout").textContent = `(${s.slice(0, 3)}) ${s.slice(3, 6)}-${s.slice(6)}`; };
+phone.addEventListener("input", () => { if (locked) { locked = false; mark("phone", false, "Phone came loose"); } showPhone(); });
+setInterval(() => { if (!locked) { phone.value = +phone.value + (rnd(41) - 20) * 1234567; showPhone(); } }, 220);
+$("#lock").onclick = () => { locked = true; mark("phone", true, "Error: number locked. Close enough."); };
+
+const DAYS = ["one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve", "thirteen", "fourteen", "fifteen", "sixteen", "seventeen", "eighteen", "nineteen", "twenty", "twenty-one", "twenty-two", "twenty-three", "twenty-four", "twenty-five", "twenty-six", "twenty-seven", "twenty-eight", "twenty-nine", "thirty", "thirty-one"];
+["", ...DAYS.sort()].forEach(d => el("option", { textContent: d, value: d }, $("#day")));
+["", ...shuffle(["yraunaJ", "yraurbeF", "hcraM", "lirpA", "yaM", "enuJ", "yluJ", "tsuguA", "rebmetpeS", "rebotcO", "rebmevoN", "rebmeceD"])].forEach(m => el("option", { textContent: m, value: m }, $("#month")));
+let year = 1;
+function dob() {
+  $("#year").textContent = year;
+  const good = year >= 1900 && year <= new Date().getFullYear() && $("#day").value && $("#month").value;
+  mark("dob", !!good, good ? "Error: you exist" : year > new Date().getFullYear() ? "You have not been born yet. Please wait." : year < 1900 ? "You are too old to use this website" : "Pick a day and month too");
+}
+$("#day").onchange = $("#month").onchange = dob;
+$("#y1").onclick = () => { year++; if (year > 2100) year = 1; dob(); };
+$("#y100").onclick = () => { if (Math.random() < .07) { year = 1; dob(); toast("💥 It exploded. We did say."); } else { year += 100; dob(); } };
+
+const LANDS = ["Andorra", "Tuvalu", "Canada", "Nauru", "Brazil", "Liechtenstein", "United States", "Bhutan", "Germany", "Kiribati", "India", "San Marino", "Mexico", "Vanuatu", "France", "Palau", "Nigeria", "Malta", "Japan", "Comoros", "United Kingdom", "Eswatini", "Australia", "Samoa", "Philippines", "Tonga", "Poland", "Belize", "Egypt", "the ocean"];
+let lands = shuffle(LANDS), sure = false;
+const ask = () => { $("#cq").textContent = sure ? `Are you sure it isn't not ${lands[0]}?` : `Is your country ${lands[0]}?`; };
+ask();
+$("#cyes").onclick = () => { // labelled "No"
+  if (sure) { sure = false; } else { lands.push(lands.shift()); }
+  mark("country", false, "Stateless"); ask();
+};
+$("#cno").onclick = () => { // labelled "Yes"
+  if (!sure) { sure = true; ask(); } else { mark("country", true, `Error: welcome from ${lands[0]}`); }
+};
+
+let tries = 0;
+function deal() {
+  $("#captcha").replaceChildren(...shuffle(["🚦", "🪞", "💍", "🚌", "🎓", "🌯", "💇", "🧾", "🛹", "📱", "🎤"]).slice(0, 9).map(e => {
+    const d = el("div", { textContent: e }); d.onclick = () => d.classList.toggle("on"); return d;
+  }));
+}
+deal();
+$("#verify").onclick = () => {
+  tries++;
+  if (tries >= 3) mark("captcha", true, "Error: human confirmed. Our condolences.");
+  else { mark("captcha", false, tries === 1 ? "Wrong. You missed the regret." : "Wrong. That was somebody else's regret."); deal(); }
+};
+
+const terms = $("#terms"), CLAUSE = ["The User shall refrain from having a nice time.", "Clause voided by clause below.", "Clause voided by clause above.", "Dennis may appear without notice.", "The Website is provided as was.", "You waive the right to wave.", "Any resemblance to a usable product is accidental.", "Scrolling constitutes a promise.", "In the event of a tie, the Website wins."];
+for (let i = 1; i <= 90; i++) el("div", { textContent: `${i}.${rnd(99)}(${pick([..."abcxyz"])}) ${pick(CLAUSE)}` }, terms);
+let inTerms = false, uncheckTimer;
+terms.addEventListener("pointerenter", () => inTerms = true);
+terms.addEventListener("pointerleave", () => inTerms = false);
+setInterval(() => { if (!inTerms && terms.scrollTop > 0) terms.scrollTop -= 14; }, 100);
+terms.addEventListener("scroll", () => {
+  if (terms.scrollTop + terms.clientHeight < terms.scrollHeight - 4 || !$("#agree").disabled || ok.terms) return;
+  $("#agree").disabled = false; toast("Checkbox unlocked for 8 seconds!");
+  clearTimeout(uncheckTimer);
+  uncheckTimer = setTimeout(() => { if (!ok.terms) { $("#agree").disabled = true; toast("Too slow. Please re-read."); } }, 8000);
+});
+$("#agree").onchange = () => { const g = !$("#agree").checked; mark("terms", g, g ? "Error: agreement reached" : "You have failed to not agree"); };
+
+const RESET = {
+  user() { suggestion = ""; $("#user").value = ""; }, email() { mail.textContent = ""; }, pw() { pw = []; $("#pw").textContent = ""; },
+  phone() { locked = false; }, dob() { year = 1; $("#year").textContent = 1; }, country() { sure = false; lands = shuffle(LANDS); ask(); },
+  captcha() { tries = 1; deal(); }, terms() { $("#agree").checked = true; $("#agree").disabled = true; }
+};
+function ruin(why) {
+  const done = Object.keys(NAMES).filter(k => ok[k]);
+  if (!done.length) return toast(why + " Luckily you had achieved nothing.");
+  const k = pick(done); RESET[k](); mark(k, false, "This was fine a second ago"); toast(why + " One field was tidied. We won't say which.");
+}
+$("#big").onclick = () => ruin("SUBMIT pressed. That button resets things.");
+$("#real").onclick = () => {
+  const bad = Object.keys(NAMES).filter(k => !ok[k]).length;
+  if (bad) { $("#verdict").textContent = `Between 1 and ${Math.min(8, bad + 2)} things are wrong. Good luck.`; return; }
+  queue();
+};
+
+/* ---------- session timer ---------- */
+let left = 75;
+setInterval(() => {
+  if (!started || finished) return;
+  if (--left <= 0) { left = 75; ruin("Session expired due to activity."); }
+  $("#secs").textContent = left;
+}, 1000);
+$("#session").onclick = () => { left = Math.max(5, left - 10); toast("Extended by -10 seconds."); };
+
+/* ---------- you win, allegedly ---------- */
+function queue() {
+  finished = true; $$(".ad,.kevin,#cookies").forEach(e => e.remove());
+  const f = $("#final"); f.style.display = "block";
+  el("h1", { textContent: "YOU ARE IN LINE" }, f); const n = el("div", { style: "font-size:80px" }, f); const s = el("p", {}, f);
+  const steps = [4812, 311, 12, 3, 2, 1, 2, 3, 47, 46, 9, 1, 1, 1, 0]; let i = 0;
+  const id = setInterval(() => {
+    n.textContent = "#" + steps[i]; s.textContent = pick(["Dennis cut in front of you.", "Your visit is important to us.", "Please do not breathe on the queue.", "Almost. No. Almost."]);
+    if (++i === steps.length) { clearInterval(id); setTimeout(cert, 1300); }
+  }, 1300);
+}
+function cert() {
+  const f = $("#final"); f.replaceChildren(); const c = el("div", { className: "cert" }, f);
+  el("div", { textContent: "🏆 CERTIFICATE OF ENDURANCE 🏆", style: "font-size:36px" }, c);
+  el("p", { textContent: `This certifies that ${$("#user").value} has created an account.` }, c);
+  el("p", { textContent: "The account has since been deleted for inactivity." }, c);
+  el("button", { textContent: "Log in to print" }, c).onclick = () => location.reload();
+}
+
+/* ---------- boot ---------- */
+document.addEventListener("contextmenu", e => { e.preventDefault(); toast("Right-click is available on the Premium plan."); });
+document.addEventListener("paste", e => { e.preventDefault(); toast("Pasting is cheating."); });
+const TITLE = document.title;
+document.addEventListener("visibilitychange", () => document.title = document.hidden ? "Kevin misses you" : TITLE);
+$$("#nav a").forEach(a => shy(a, 2)); shy($("#real"), 3); shy($("#darkbtn"), 0);
+
+const FAQ = [["How do I log in?", "Yes."], ["How do I delete my account?", "You would have to make one first. Nobody has."], ["Who is Dennis?", "Please stop asking about Dennis."], ["Why did a different question open?", "That was this one."], ["Is this accessible?", "Only by accident."]];
+FAQ.forEach(([q, a]) => { const d = el("div", { className: "faq" }, $("#faqs")); el("b", { textContent: "▼ " + q }, d); el("div", { textContent: a }, d); });
+$$(".faq").forEach((d, i, all) => d.onclick = () => { all.forEach(x => x.classList.remove("open")); all[(i + 1 + rnd(all.length - 1)) % all.length].classList.add("open"); });
+
+const LOAD = [[8, "Downloading more website..."], [35, "Compressing the comic sans..."], [62, "Asking Dennis..."], [99, "Nearly there!"], [99, "Nearly there!!"], [12, "Oops"], [48, "Pretending to do something..."], [130, "Overshot. Coming back."], [100, "Fine."]];
+let l = 0;
+(function load() {
+  if (l === LOAD.length) {
+    $("#loader").remove(); started = true; cookies(); kevin();
+    setTimeout(popup, 9000); setInterval(() => { if (!finished) popup(); }, 17000); setInterval(cookies, 60000);
+    if (calm) toast("You prefer reduced motion. We reduced it a bit. Don't tell anyone.");
+    return;
+  }
+  $("#bar i").style.width = LOAD[l][0] + "%"; $("#loadmsg").textContent = LOAD[l][1]; l++;
+  setTimeout(load, 850);
+})();
+</script>
+</body>
+</html>

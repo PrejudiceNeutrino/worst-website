@@ -1,0 +1,42 @@
+# worst-website
+
+The worst website ever made, on purpose. Inspired by r/badUIbattles.
+
+Open `index.html` in a browser. No build step, no dependencies, no hope.
+
+## Features
+
+- A loading bar that reaches 130%
+- A cursor that is *near* your cursor, plus four decoys
+- Popups with four X buttons, one of which works
+- 47 cookie toggles that toggle each other
+- Kevin, a chatbot. Closing Kevin creates another Kevin
+- Scrolling that sometimes goes the other way
+- Dark mode (you get a flashlight)
+- A sign-up form with a phone number slider in the wind, an on-screen keyboard that reshuffles after every key, and a big green SUBMIT button that resets things
+
+## Can it be beaten?
+
+Yes. Every field can be completed and there is an ending.
+
+<details>
+<summary>Spoilers</summary>
+
+- **Username:** press Check, then press Check again on the name it gives you.
+- **E-mail:** `a@b.c` is valid.
+- **Password:** an odd number of characters, at least 7, with a duck, no `e`, and digits adding up to 15 or more.
+- **Phone:** any number counts once locked.
+- **Year:** `+100` until 1901 or 2001, then `+1`. It has a 7% chance to explode each time.
+- **Country:** the Yes and No labels are swapped.
+- **Captcha:** the third attempt always passes.
+- **Terms:** scroll to the bottom, then *uncheck* the box within 8 seconds.
+- **Submit:** the real button is the tiny pale "cancel (submits)" text next to the big green one.
+
+</details>
+
+## The few things it does responsibly
+
+- Nothing you type is sent or stored anywhere, and the page makes no network requests.
+- No strobing. Blinking is kept slow, and `prefers-reduced-motion` tones down the movement.
+- Sounds are quiet and only play when you click.
+- Closing the tab works.
