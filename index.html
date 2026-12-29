@@ -297,7 +297,7 @@ $("#world").addEventListener("wheel", e => {
   e.preventDefault();
   const dir = Math.random() < .22 ? -1 : 1;
   $("#world").scrollTop += e.deltaY * dir * (.3 + Math.random() * 1.5);
-  $("#world").scrollLeft += (Math.random() - .5) * 90;
+  lurch();
 }, { passive: false });
 
 /* ---------- buttons that would rather not ---------- */
@@ -435,13 +435,23 @@ $("#darkbtn").onclick = () => {
   if (darkOn) toast("Dark mode on. The off switch is where you left it.");
 };
 let tilt = 0, flipped = false;
-const pose = () => { $("#page").style.transform = flipped ? "rotate(180deg)" : `rotate(${tilt}deg)`; };
+let lean = 0, slide = 0, sober;
+const pose = () => { // pivots on what you are looking at, so nothing slides off the edge
+  const w = $("#world"); $("#page").style.transformOrigin = `50% ${w.scrollTop + w.clientHeight / 2}px`;
+  $("#page").style.transform = `translateX(${slide}px) rotate(${flipped ? 180 : tilt + lean}deg)`;
+};
+function lurch() { // staggers while you scroll, straightens up when you stop to read
+  if (calm) return;
+  lean = (Math.random() - .5) * 9; slide = (Math.random() - .5) * 110; $("#page").style.transitionDuration = ".3s"; pose();
+  clearTimeout(sober); sober = setTimeout(() => { lean = slide = 0; pose(); }, 260);
+}
+$("#world").addEventListener("scroll", () => { $("#world").scrollLeft = 0; pose(); });
 $("#lang").onclick = () => {
   if (flipped) return;
   flipped = true; pose(); toast("Language set to Australian.");
   setTimeout(() => { flipped = false; pose(); toast("Your free trial of Australian has ended."); }, 9000);
 };
-if (!calm) setInterval(() => { tilt = Math.max(-3, Math.min(3, tilt + Math.random() - .45)); if (!flipped) pose(); }, 9000);
+if (!calm) setInterval(() => { tilt = Math.max(-.8, Math.min(.8, tilt + Math.random() * .6 - .27)); if (!flipped) { $("#page").style.transitionDuration = "4s"; pose(); } }, 9000);
 
 /* ---------- text rots when looked at ---------- */
 $$(".rot").forEach(p => p.addEventListener("pointermove", () => {
@@ -544,7 +554,7 @@ $("#cno").onclick = () => { // labelled "Yes"
 
 let tries = 0;
 function deal() {
-  $("#captcha").replaceChildren(...shuffle(["🚦", "🪞", "💍", "🚌", "🎓", "🌯", "💇", "🧾", "🛹", "📱", "🎤"]).slice(0, 9).map(e => {
+  $("#captcha").replaceChildren(...shuffle(["🚦", "🤡", "💍", "🚌", "🎓", "🌯", "💇", "🧾", "🛹", "📱", "🎤"]).slice(0, 9).map(e => {
     const d = el("div", { textContent: e }); d.onclick = () => d.classList.toggle("on"); return d;
   }));
 }

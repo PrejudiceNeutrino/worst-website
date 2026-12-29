@@ -11,7 +11,7 @@ Open `index.html` in a browser. No build step, no dependencies, no hope.
 - Popups with four X buttons, one of which works. Ignore them and they shrink, sulk in a pile, and die of loneliness
 - 47 cookie toggles that toggle each other
 - Kevin, a chatbot. Closing Kevin creates another Kevin
-- Scrolling that sometimes goes the other way
+- Scrolling that sometimes goes the other way, and staggers like it has been drinking
 - Dark mode (you get a flashlight)
 - A sign-up form with a phone number slider in the wind, an on-screen keyboard that reshuffles after every key, and a big green SUBMIT button that resets things
 
@@ -28,7 +28,7 @@ The page opens on DennisSpace, the profile of a man who does not exist.
 
 ### 1997 edition
 
-- Fonts reshuffle every 18 seconds, picking the worst ones you have installed. If you have none, there is Dennis Hand, a font Dennis drew himself
+- Fonts reshuffle every 18 seconds, picking ugly ones you have installed. Things Dennis wrote are in Dennis Hand, a font he drew himself
 - Ransom note headings, word art, tiled backgrounds, and "animated GIFs" that are emoji
 - Out-of-tune MIDI music
 - A fake browser around the site, with a frame

@@ -254,7 +254,7 @@ APPS.todo = ["📝", "To-Do (To-Don't)", p => {
 
 /* ---------- 🪑 dating, for furniture ---------- */
 APPS.date = ["🪑", "Hot Furniture Near You", p => {
-  const WHO = [["🪑", "Chair, 34", "Four legs. Looking for someone to lean on me."], ["🛋️", "Couch, 51", "I have your remote. Come and get it."], ["🚪", "Door, 28", "Open, sometimes."], ["🛁", "Bathtub, 40", "Deep. Occasionally draining."], ["🪞", "Mirror, 22", "You will only talk about yourself."], ["🗄️", "Filing Cabinet, 47", "I keep things in. Too many things."], ["🚽", "Toilet, 39", "I have seen the worst of people and I stayed."]];
+  const WHO = [["🪑", "Chair, 34", "Four legs. Looking for someone to lean on me."], ["🛋️", "Couch, 51", "I have your remote. Come and get it."], ["🚪", "Door, 28", "Open, sometimes."], ["🛁", "Bathtub, 40", "Deep. Occasionally draining."], ["🚿", "Shower, 22", "Everyone sings at me. Nobody asks how I am."], ["🗄️", "Filing Cabinet, 47", "I keep things in. Too many things."], ["🚽", "Toilet, 39", "I have seen the worst of people and I stayed."]];
   const ASK = ["Hey. Do you come here often? I am bolted down.", "What do you do for work?", "I feel like I can tell you anything. Can I have Ð5 for the bus?"];
   const box = el("div", { className: "card" }, p); let i = rnd(WHO.length);
   const show = () => {

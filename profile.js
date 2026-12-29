@@ -85,7 +85,7 @@ let pokes = 0; $("#poke").onclick = () => { pokes++; $("#pname").style.fontSize 
 $("#hex").addEventListener("input", () => { const c = "#" + (+$("#hex").value).toString(16).padStart(6, "0"); $("#hexout").textContent = c + " (you missed it)"; $$("#space .sb").forEach(b => b.style.backgroundColor = c); });
 
 /* ---------- top 8 ---------- */
-let TOP = [["🦆", "The Duck (attorney)"], ["🔥", "Toaster"], ["🐟", "Fish"], ["💬", "Kevin"], ["💬", "Kevin"], ["💬", "Kevin (nights)"], ["🗜️", "Stapley"], ["🛋️", "Couch, 51"], ["🫵", "YOU"]];
+let TOP = [["🦆", "The Duck (attorney)"], ["🔥", "Toaster"], ["🐟", "Fish"], ["💬", "Kevin"], ["💬", "Kevin"], ["💬", "Kevin (nights)"], ["🗜️", "Stapley"], ["🛋️", "Couch, 51"], ["👉", "YOU"]];
 const myRank = () => TOP.findIndex(t => t[1] === "YOU");
 function ranks() {
   $("#top8").replaceChildren(...TOP.slice(0, 8).map(([e, n]) => { const d = el("div", { className: n === "YOU" ? "you" : "" }); el("b", { textContent: e }, d); d.append(n); return d; }));

@@ -4,9 +4,11 @@
 /* ---------- fonts: every visitor gets the worst ones they own ---------- */
 const FONTS = ['"Curlz MT"', '"Jokerman"', '"Chiller"', '"Ravie"', '"Snap ITC"', '"Papyrus"', '"Kristen ITC"', '"Harlow Solid Italic"', '"Gigi"', '"Old English Text MT"', '"Algerian"', '"Magneto"', '"Playbill"', '"Bauhaus 93"', '"Stencil"', '"Vivaldi"', '"Brush Script MT"', '"Herculanum"', '"Party LET"', '"Zapfino"', '"Trattatello"'];
 const NEON = ["#f00", "#ff0", "#0f0", "#0ff", "#00f", "#f0f", "#fff", "#f80"];
-const badFont = () => Math.random() < .3 ? '"Dennis Hand", cursive' : shuffle(FONTS).join(",") + ',"Dennis Hand",cursive';
+const badFont = () => Math.random() < .15 ? '"Dennis Hand", cursive' : shuffle(FONTS).join(",") + ',"Comic Sans MS",cursive'; // headings only
+const UGLY = ['"Comic Sans MS"', '"Papyrus"', '"Kristen ITC"', '"Courier New"', '"Trebuchet MS"', '"Times New Roman"', '"Jokerman"', '"Tempus Sans ITC"', '"Bradley Hand ITC"', '"Lucida Handwriting"', '"Chalkboard SE"', '"Marker Felt"'];
+const legibleish = () => shuffle(UGLY).join(",") + ",cursive"; // anything a person has to read
 function refont(quiet) {
-  $$("section, .win .body, .pop, .kevin, #frame, .field, .faq, .item, button, label, #page p").forEach(e => { if (!e.closest("#normal, #chrome95")) e.style.fontFamily = badFont(); });
+  $$("section, .win .body, .pop, .kevin, #frame, .field, .faq, .item, button, label, #page p").forEach(e => { if (!e.closest("#normal, #chrome95")) e.style.fontFamily = legibleish(); });
   if (!quiet) toast("Your fonts have been refreshed.");
 }
 function ransom(h) { // every letter cut from a different magazine
@@ -31,7 +33,7 @@ $$("#page section").forEach((s, i) => {
 const gbs = el("section"); $("footer").before(gbs);
 el("h2", { textContent: "SIGN MY GUESTBOOK" }, gbs);
 const gb = el("table", { id: "gb" }, gbs);
-const sign = (who, msg) => { const r = gb.insertRow(0); r.insertCell().textContent = who; r.insertCell().textContent = msg; if (gb.rows.length > 9) gb.deleteRow(-1); };
+const sign = (who, msg) => { const r = gb.insertRow(0); r.insertCell().textContent = who; r.insertCell().textContent = msg; if (who === "Dennis") r.cells[1].className = "dennis-wrote"; if (gb.rows.length > 9) gb.deleteRow(-1); };
 [["Dennis", "nice page. i live here now"], ["~*AnGeL_oF_dArKnEsS*~", "cool site!! check out mine its the same"], ["Dennis", "who is typing"], ["webmaster", "Dennis please stop signing the guestbook"], ["Kevin", "Hi! I'm Kevin, your assistant!"]].forEach(a => sign(...a));
 const gin = el("input", { type: "text", placeholder: "say something nice" }, gbs);
 btn(gbs, "Sign it", () => {
