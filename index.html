@@ -77,7 +77,6 @@ input[type=range] { width: 100%; }
 .faq.open div { display: block; }
 
 #cursor, .decoy { position: fixed; left: 0; top: 0; z-index: 99999; pointer-events: none; font-size: 30px; will-change: transform; }
-.decoy { opacity: .8; }
 .pop {
   position: fixed; z-index: 500; width: 350px; max-width: 94vw; background: #fff; border: 11px ridge #f0f; padding: 10px;
   box-shadow: 16px 16px 0 #0f0, 32px 32px 0 #f00;
@@ -106,6 +105,7 @@ input[type=range] { width: 100%; }
 #final .cert { border: 22px ridge gold; padding: 30px; font: 24px Papyrus, fantasy; }
 @media (prefers-reduced-motion: reduce) { .blink, .crumb { animation-duration: 12s; } #page { transition: none; } }
 </style>
+<link rel="stylesheet" href="stuff.css">
 </head>
 <body>
 
@@ -124,6 +124,13 @@ input[type=range] { width: 100%; }
 
   <h1>WELCOM TO WEB SITE</h1>
   <marquee direction="right" scrollamount="3" style="font-size:9px">please enjoy the experience please enjoy the experience please enjoy the experience</marquee>
+
+  <section>
+    <h2>THINGS TO DO (THEY WORK, SORRY)</h2>
+    <p>Earn Dennisbucks (Ð). Spend them at <b>Pay To Suffer Less</b> to remove parts of this website. Save up Ð120 for the big one.</p>
+    <div id="icons"></div>
+    <div id="awards" class="tiny">Achievements: 0 of 40</div>
+  </section>
 
   <section>
     <h2>SEARCH OUR SITE</h2>
@@ -227,7 +234,7 @@ input[type=range] { width: 100%; }
 <div id="volbox">🔊 Volume (leaks upward)<input type="range" id="vol" min="0" max="100" value="100"></div>
 <div id="toasts"></div>
 <div id="final"></div>
-<div id="cursor">👆</div>
+<div id="cursor">🖕</div>
 
 <script>
 "use strict";
@@ -236,7 +243,7 @@ const rnd = n => Math.floor(Math.random() * n), pick = a => a[rnd(a.length)];
 const shuffle = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = rnd(i + 1); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 const el = (tag, props = {}, parent) => { const e = Object.assign(document.createElement(tag), props); if (parent) parent.append(e); return e; };
 const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
-let started = false, finished = false;
+let started = false, finished = false, quietUntil = 0;
 
 function toast(t) {
   const e = el("div", { className: "toast", textContent: t }, $("#toasts"));
@@ -263,7 +270,7 @@ let mx = innerWidth / 2, my = innerHeight / 2, cx = mx, cy = my;
 const decoys = [];
 document.addEventListener("pointermove", e => { mx = e.clientX; my = e.clientY; });
 if (matchMedia("(pointer: fine)").matches) {
-  for (let i = 0; i < 4; i++) decoys.push(el("div", { className: "decoy", textContent: "👆" }, document.body));
+  for (let i = 0; i < 6; i++) decoys.push(el("div", { className: "decoy", textContent: "🖕" }, document.body));
 } else $("#cursor").style.display = "none";
 (function frame(t = 0) {
   const ox = Math.sin(t / 5200) * 38, oy = Math.cos(t / 4100) * 30;
@@ -308,7 +315,7 @@ const ADS = [
 ];
 function popup(title, text) {
   if (!title) [title, text] = pick(ADS);
-  if ($$(".ad").length >= 4) return;
+  if (finished || Date.now() < quietUntil || $$(".ad").length >= 4) return;
   const p = el("div", { className: "pop ad" }, document.body);
   const place = () => { p.style.left = rnd(Math.max(1, innerWidth - 390)) + "px"; p.style.top = rnd(Math.max(1, innerHeight - 260)) + "px"; };
   place();
@@ -327,7 +334,7 @@ function popup(title, text) {
 /* ---------- cookies ---------- */
 const NOUNS = ["Essential", "Non-essential", "Quite essential", "Emotional", "Raisin", "Tracking", "Backtracking", "Oatmeal", "Performance", "Interpretive dance", "Marketing", "Karaoke", "Legacy", "Haunted", "Load-bearing", "Dennis's"];
 function cookies() {
-  if ($("#cookies") || finished) return;
+  if ($("#cookies") || finished || Date.now() < cookieVaccine) return;
   const c = el("div", { id: "cookies", className: "pop" }, document.body);
   el("h3", { textContent: "🍪 WE VALUE YOUR PRIVACY (at $0.0004)" }, c);
   el("p", { textContent: "We and our 1,847 partners, their partners, and a guy they met use cookies. Please review each one." }, c);
@@ -413,11 +420,11 @@ $$(".rot").forEach(p => p.addEventListener("pointermove", () => {
 
 /* ---------- shop ---------- */
 [["🧦", "Sock (left)"], ["🥫", "Beans, pre-owned"], ["🪑", "Chair (photo only)"], ["🐟", "Fish subscription"], ["🚪", "Door, no returns"], ["🧊", "Ice (ships in 6 weeks)"], ["🔋", "Battery (empty)"]].forEach(([e, n]) => {
-  const d = el("div", { className: "item" }, $("#shop")); let price = 9.99;
+  const d = el("div", { className: "item" }, $("#shop")); let price = 3;
   el("b", { textContent: e }, d); el("div", { textContent: n }, d);
-  const p = el("div", { textContent: "$9.99" }, d);
-  d.addEventListener("pointermove", () => { price *= 1.02; p.textContent = "$" + price.toFixed(2); });
-  el("button", { textContent: "Remove from cart (add)" }, d).onclick = () => { $("#cart").textContent = (+$("#cart").textContent * 1.4 - 1.3).toFixed(1); toast(`${n} was almost added.`); };
+  const p = el("div", { textContent: "Ð3.00" }, d);
+  d.addEventListener("pointermove", () => { price *= 1.02; p.textContent = "Ð" + price.toFixed(2); });
+  el("button", { textContent: "Remove from cart (buy)" }, d).onclick = () => { if (!buyItem(n, Math.ceil(price))) return; price = 3; $("#cart").textContent = (+$("#cart").textContent * 1.4 - 1.3).toFixed(1); };
 });
 setInterval(() => { const s = $("#shop"); if (!s.matches(":hover")) return; s.append(s.firstElementChild); }, 1700); // only moves once you are interested
 
@@ -559,7 +566,7 @@ $("#session").onclick = () => { left = Math.max(5, left - 10); toast("Extended b
 
 /* ---------- you win, allegedly ---------- */
 function queue() {
-  finished = true; $$(".ad,.kevin,#cookies").forEach(e => e.remove());
+  finished = true; $$(".ad,.kevin,.win,#cookies").forEach(e => e.remove());
   const f = $("#final"); f.style.display = "block";
   el("h1", { textContent: "YOU ARE IN LINE" }, f); const n = el("div", { style: "font-size:80px" }, f); const s = el("p", {}, f);
   const steps = [4812, 311, 12, 3, 2, 1, 2, 3, 47, 46, 9, 1, 1, 1, 0]; let i = 0;
@@ -600,5 +607,6 @@ let l = 0;
   setTimeout(load, 850);
 })();
 </script>
+<script src="stuff.js"></script>
 </body>
 </html>

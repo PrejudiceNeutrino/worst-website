@@ -7,13 +7,29 @@ Open `index.html` in a browser. No build step, no dependencies, no hope.
 ## Features
 
 - A loading bar that reaches 130%
-- A cursor that is *near* your cursor, plus four decoys
+- A cursor that is *near* your cursor, plus six decoys. They are all middle fingers
 - Popups with four X buttons, one of which works
 - 47 cookie toggles that toggle each other
 - Kevin, a chatbot. Closing Kevin creates another Kevin
 - Scrolling that sometimes goes the other way
 - Dark mode (you get a flashlight)
 - A sign-up form with a phone number slider in the wind, an on-screen keyboard that reshuffles after every key, and a big green SUBMIT button that resets things
+
+## Things to actually do
+
+All of it works. You earn Dennisbucks (Ð), which are worth nothing.
+
+- **Get A Job:** count ducks, get taxed
+- **Snake:** the controls rotate 90° after every apple
+- **Beat Kevin:** tic-tac-toe against a chatbot who cheats once per game
+- **Whack-A-Dennis:** hit Dennis, not Kevin
+- **Adopt A Dennis:** feed him and he pays rent. Ask him to leave and you get two
+- **Retirement Plan:** a slot machine, with slot machine odds
+- **Pro Paint Studio Pro:** the brush drifts, the eraser is brown, critics will buy the result
+- **Calculator:** tells you a range. The exact answer costs Ð1
+- **To-Do:** finishing a task creates two more
+- **Hot Furniture Near You:** a dating app for chairs
+- **Pay To Suffer Less:** spend Ð to really remove Kevins, popups, cookies and fingers. Ð120 buys something special
 
 ## Can it be beaten?
 

@@ -1,0 +1,35 @@
+/* the stylesheet for things you can do. regrettably, they work */
+#icons { display: flex; flex-wrap: wrap; gap: 6px 26px; }
+#icons button { width: 148px; min-height: 108px; font-size: 14px; background: #ff0; border: 7px outset #f0f; }
+#icons button:nth-child(even) { transform: rotate(5deg) translateY(13px); background: #0ff; }
+#icons button:nth-child(3n) { transform: rotate(-7deg); background: #f60; }
+#icons button b { display: block; font-size: 46px; font-weight: normal; }
+#purse { position: fixed; z-index: 620; background: #0a0; color: #ff0; border: 6px dashed #f0f; padding: 6px; font-size: 19px; transition: all 1.2s; }
+
+.win { position: fixed; z-index: 440; width: 372px; max-width: 97vw; background: silver; border: 7px outset #fff; box-shadow: 11px 11px 0 #f0f; }
+.win .bar { display: flex; gap: 3px; background: linear-gradient(90deg, #f00, #808, #00f); color: #ff0; padding: 4px; touch-action: none; user-select: none; }
+.win .bar span { flex: 1; overflow: hidden; white-space: nowrap; }
+.win .bar button { padding: 0 6px; border-width: 2px; }
+.win .body { padding: 9px; max-height: 66vh; overflow: auto; font-size: 14px; }
+.win .say { background: #ff0; color: #c0f; font-weight: bold; padding: 3px; margin: 5px 0; min-height: 24px; }
+.win input[type=text] { width: 190px; }
+.win.hung::after { content: "Not Responding (neither would you)"; position: absolute; inset: 0; background: #ffffffc9; display: grid; place-items: center; color: #777; font-size: 19px; text-align: center; }
+
+.ducks { display: grid; grid-template-columns: repeat(8, 1fr); font-size: 25px; background: #acf; text-align: center; }
+.reels { font-size: 62px; text-align: center; background: #000; letter-spacing: 12px; }
+.ttt, .holes { display: grid; grid-template-columns: repeat(3, 84px); justify-content: center; gap: 3px; }
+.ttt button, .holes button { height: 72px; font-size: 38px; padding: 0; }
+.holes button { background: #630; border-radius: 50%; }
+.win canvas { display: block; max-width: 100%; background: #fff; border: 3px inset; touch-action: none; }
+.calc { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2px; }
+.card { background: #fff; text-align: center; padding: 6px; } .card b { font-size: 84px; display: block; font-weight: normal; }
+.deal { display: flex; justify-content: space-between; gap: 6px; border-bottom: 3px dotted #f00; padding: 5px 0; }
+.dennis { font-size: 44px; line-height: 1; min-height: 50px; }
+
+/* the only good CSS in this project */
+#normal, #normal * { cursor: auto !important; }
+#normal { position: fixed; inset: 0; z-index: 100000; background: #fafaf8; color: #23262b; font: 18px/1.6 system-ui, sans-serif; display: grid; place-items: center; transition: opacity 1s; }
+#normal main { max-width: 34rem; padding: 2rem; }
+#normal h1 { all: unset; display: block; font: 600 2.2rem/1.2 system-ui, sans-serif; margin-bottom: 1rem; }
+#normal p { text-align: left; line-height: 1.6; }
+#normal button { font: 500 1rem system-ui, sans-serif; background: #22577a; color: #fff; border: 0; border-radius: 8px; padding: .75rem 1.4rem; }
