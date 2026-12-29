@@ -112,6 +112,7 @@ input[type=range] { width: 100%; }
 </style>
 <link rel="stylesheet" href="stuff.css">
 <link rel="stylesheet" href="nineties.css">
+<link rel="stylesheet" href="profile.css">
 </head>
 <body>
 
@@ -628,7 +629,8 @@ const LOAD = [[8, "Dialing 555-DENNIS..."], [35, "SKREEEE KRRRRR BONG BONG BONG"
 let l = 0;
 (function load() {
   if (l === LOAD.length) {
-    $("#loader").remove(); started = true; cookies(); kevin();
+    $("#loader").remove(); started = true; kevin(); setTimeout(cookies, 25000); // let them meet Dennis first
+   
     setTimeout(popup, 9000); setInterval(() => { if (!finished) popup(); }, 17000); setInterval(cookies, 60000);
     if (calm) toast("You prefer reduced motion. We reduced it a bit. Don't tell anyone.");
     return;
@@ -639,5 +641,6 @@ let l = 0;
 </script>
 <script src="stuff.js"></script>
 <script src="nineties.js"></script>
+<script src="profile.js"></script>
 </body>
 </html>

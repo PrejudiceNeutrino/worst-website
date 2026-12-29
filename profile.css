@@ -1,0 +1,25 @@
+/* DennisSpace. a place for Dennises */
+#space { background: #000 url(img/dennis_face.jpg) 0 0/96px; border: 24px ridge #f0f; margin: 10px 40px 40px 30px; padding: 14px; font: 14px "Comic Sans MS", "Dennis Hand", cursive; color: #000; }
+#space .top { background: #003399; color: #fff; padding: 6px 12px; font: bold 26px Arial, sans-serif; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; }
+#space .top small { font-size: 11px; }
+#cols { display: grid; grid-template-columns: 330px minmax(300px, 1fr) 300px; gap: 10px; align-items: start; margin-top: 10px; }
+@media (max-width: 1050px) { #cols { grid-template-columns: 1fr; } }
+.sb { background: #ffffe8; border: 4px outset #39f; margin-bottom: 10px; padding: 0 0 7px; overflow-wrap: anywhere; }
+.sb > :not(.sh) { margin-left: 7px; margin-right: 7px; }
+.sb .sh { background: #ffcc99; color: #c60; font: bold 15px Verdana, sans-serif; padding: 3px 7px; margin-bottom: 6px; }
+.sb:nth-child(even) { background: #d9f; } .sb:nth-child(even) .sh { background: #69c; color: #fff; }
+#pname { font: bold 38px "Jokerman", "Dennis Hand", cursive; color: #f0f; text-shadow: 2px 2px #0ff, 4px 4px #ff0; line-height: 1.1; }
+#pic { width: 300px; max-width: 95%; display: block; border: 6px ridge gold; transition: transform 6s; } #picwrap { overflow: hidden; } #picwrap:hover #pic { transform: scale(3.4); transform-origin: 48% 36%; }
+#pic.enhance { filter: contrast(2.6) saturate(5) hue-rotate(80deg); image-rendering: pixelated; }
+#bio div { margin-bottom: 9px; } #bio div:nth-child(3n) { font-size: 21px; color: #e00; font-weight: bold; text-align: center; } #bio div:nth-child(4n) { font-family: "Courier New", monospace; color: #060; } #bio div:nth-child(5n) { font-size: 11px; color: #00f; text-align: right; transform: rotate(-1.5deg); }
+.dt { width: calc(100% - 14px); border-spacing: 2px; font-size: 12px; } .dt td { background: #d5e8fb; padding: 3px; vertical-align: top; } .dt td:first-child { background: #b1d0f0; color: #039; font-weight: bold; width: 76px; }
+#top8 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; text-align: center; font-size: 11px; } #top8 b { display: block; font-size: 40px; font-weight: normal; line-height: 1.1; } #top8 .you { background: #ff0; outline: 3px dashed red; }
+.glit { font-weight: bold; font-size: 19px; background: linear-gradient(100deg, #f0f, #fff, #0ff, #ff0, #f0f) 0 0/220px; -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-stroke: .6px #a0a; animation: slide 5s linear infinite; }
+#dol { background: silver; } #dol .sh { background: linear-gradient(90deg, #006, #39f); color: #ff0; }
+#mail button { display: block; width: 100%; text-align: left; font-size: 12px; border-width: 1px; padding: 2px; margin: 1px 0; } #mailbody { background: #fff; border: 2px inset; min-height: 58px; padding: 4px; font: 12px "Courier New", monospace; }
+#buddies { background: #fff; border: 2px inset; padding: 4px; font: 12px Arial, sans-serif; } #buddies i { color: #888; }
+#imlog { background: #fff; border: 2px inset; height: 170px; overflow-y: auto; padding: 4px; font: 13px Arial, sans-serif; } #imlog b { color: #c00; } #imlog .me b { color: #00f; }
+#imtext { width: 170px !important; }
+#dials button { font-size: 17px; min-width: 88px; }
+#hold { font-size: 20px; background: #f90; user-select: none; touch-action: none; }
+@media (prefers-reduced-motion: reduce) { .glit { animation: none; } }

@@ -15,6 +15,17 @@ Open `index.html` in a browser. No build step, no dependencies, no hope.
 - Dark mode (you get a flashlight)
 - A sign-up form with a phone number slider in the wind, an on-screen keyboard that reshuffles after every key, and a big green SUBMIT button that resets things
 
+### Meet Dennis
+
+The page opens on DennisSpace, the profile of a man who does not exist.
+
+- Three photos of Dennis (three legs, 15 fingers) riding a duck across a sea of beans
+- A bio that slowly turns into the word BEANS
+- A friend request you must hold for exactly 4.2 seconds
+- A Top 8 you have to bribe your way into, and which votes you back out
+- Mail that breeds when deleted, and instant messages with Dennis
+- A colour picker with all 16,777,216 colours on one slider
+
 ### 1997 edition
 
 - Fonts reshuffle every 18 seconds, picking the worst ones you have installed. If you have none, there is Dennis Hand, a font Dennis drew himself
@@ -68,3 +79,7 @@ Yes. Every field can be completed and there is an ending.
 - Sound is quiet and never starts before your first click. The music pauses when you switch tabs, and the in-page store sells an off switch.
 - Popups never open on top of your mouse, and shrink out of the way by themselves.
 - Closing the tab works.
+
+## Where the photos came from
+
+Dennis is a 3D scene written entirely in a shader, `tools/dennis.frag`. To take new photos, run `npm i puppeteer-core` in `tools/`, then `node render.js 800 880 3 main out.jpg` (views: `main`, `face`, `low`). It expects Chrome in the default Windows location.
