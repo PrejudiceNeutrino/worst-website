@@ -8,12 +8,23 @@ Open `index.html` in a browser. No build step, no dependencies, no hope.
 
 - A loading bar that reaches 130%
 - A cursor that is *near* your cursor, plus six decoys. They are all middle fingers
-- Popups with four X buttons, one of which works
+- Popups with four X buttons, one of which works. Ignore them and they shrink, sulk in a pile, and die of loneliness
 - 47 cookie toggles that toggle each other
 - Kevin, a chatbot. Closing Kevin creates another Kevin
 - Scrolling that sometimes goes the other way
 - Dark mode (you get a flashlight)
 - A sign-up form with a phone number slider in the wind, an on-screen keyboard that reshuffles after every key, and a big green SUBMIT button that resets things
+
+### 1997 edition
+
+- Fonts reshuffle every 18 seconds, picking the worst ones you have installed. If you have none, there is Dennis Hand, a font Dennis drew himself
+- Ransom note headings, word art, tiled backgrounds, and "animated GIFs" that are emoji
+- Out-of-tune MIDI music
+- A fake browser around the site, with a frame
+- A guestbook, a visitor counter that counts clicks, and a webring with one site in it
+- A clock that chases your cursor
+- Stapley, a helpful stapler
+- Somebody occasionally picks up the phone
 
 ## Things to actually do
 
@@ -54,5 +65,6 @@ Yes. Every field can be completed and there is an ending.
 
 - Nothing you type is sent or stored anywhere, and the page makes no network requests.
 - No strobing. Blinking is kept slow, and `prefers-reduced-motion` tones down the movement.
-- Sounds are quiet and only play when you click.
+- Sound is quiet and never starts before your first click. The music pauses when you switch tabs, and the in-page store sells an off switch.
+- Popups never open on top of your mouse, and shrink out of the way by themselves.
 - Closing the tab works.

@@ -92,6 +92,11 @@ input[type=range] { width: 100%; }
 .toast:nth-child(odd) { background: #ff0; color: #000; }
 .kevin { position: fixed; z-index: 600; width: 235px; background: #e6e6ff; border: 5px groove #00f; padding: 6px; font-size: 12px; }
 .kevin .log { height: 92px; overflow: hidden; background: #fff; display: flex; flex-direction: column; justify-content: flex-end; }
+.kevin.nap { width: 104px; height: 34px; overflow: hidden; white-space: nowrap; }
+.kevin.nap::after { content: "💤"; position: absolute; right: 2px; top: 5px; background: #e6e6ff; }
+.pop.ad { transition: scale .7s, left .7s, top .7s, rotate .7s; transform-origin: top left; }
+.pop.ad.bored { scale: .27; z-index: 445; filter: saturate(.5); }
+.pop.ad.bored * { pointer-events: none; }
 .kevin input { width: 100% !important; font-size: 12px !important; }
 .crumb { position: fixed; top: -60px; z-index: 650; font-size: 42px; pointer-events: none; animation: fall 4s linear forwards; }
 @keyframes fall { to { transform: translateY(120vh) rotate(500deg); } }
@@ -106,11 +111,12 @@ input[type=range] { width: 100%; }
 @media (prefers-reduced-motion: reduce) { .blink, .crumb { animation-duration: 12s; } #page { transition: none; } }
 </style>
 <link rel="stylesheet" href="stuff.css">
+<link rel="stylesheet" href="nineties.css">
 </head>
 <body>
 
 <div id="loader">
-  <div>LOADING WEBSITE (this is the good part)</div>
+  <div>CONNECTING TO THE INFORMATION SUPERHIGHWAY AT 28.8 kbps (this is the good part)</div>
   <div id="bar"><i></i></div>
   <div id="loadmsg">Initialising...</div>
   <p class="tiny">Estimated time remaining: Thursday</p>
@@ -313,12 +319,32 @@ const ADS = [
   ["💾 UPDATE", "A new version of this popup is available. Closing it will install it."],
   ["👀 STILL THERE?", "We noticed you stopped having fun. When did it start?"]
 ];
+/* An ignored popup gets bored, shrinks, and sulks in a pile at the bottom. The site stays clickable. */
+function sulk(p) {
+  if (!p.isConnected || p.classList.contains("bored")) return;
+  p.classList.add("bored");
+  const pile = $$(".ad.bored");
+  if (pile.length > 6) { pile[0].remove(); toast("A popup has died of loneliness. Dennis said a few words."); }
+  $$(".ad.bored").forEach((b, i) => { b.style.left = Math.min(innerWidth - 110, 380 + i * 74) + "px"; b.style.top = innerHeight - 112 + (i % 2) * 14 + "px"; b.style.rotate = (i * 37 % 40) - 20 + "deg"; });
+}
 function popup(title, text) {
   if (!title) [title, text] = pick(ADS);
-  if (finished || Date.now() < quietUntil || $$(".ad").length >= 4) return;
+  if (finished || Date.now() < quietUntil) return;
+  $$(".ad").forEach(sulk); // only one gets to be the centre of attention
   const p = el("div", { className: "pop ad" }, document.body);
-  const place = () => { p.style.left = rnd(Math.max(1, innerWidth - 390)) + "px"; p.style.top = rnd(Math.max(1, innerHeight - 260)) + "px"; };
-  place();
+  const place = () => { // anywhere except directly on top of what you are doing
+    let x, y, tries = 0;
+    do { x = rnd(Math.max(1, innerWidth - 390)); y = rnd(Math.max(1, innerHeight - 290)); } while (++tries < 30 && mx > x - 50 && mx < x + 410 && my > y - 50 && my < y + 290);
+    p.style.left = x + "px"; p.style.top = y + "px"; p.style.rotate = "";
+  };
+  let boredom;
+  const perk = () => { clearTimeout(boredom); boredom = setTimeout(() => p.matches(":hover") ? perk() : sulk(p), 6000); };
+  p.addEventListener("click", e => { // poke a sulking one and it is thrilled
+    if (!p.classList.contains("bored")) return perk();
+    e.stopPropagation(); $$(".ad").forEach(o => o !== p && sulk(o));
+    p.classList.remove("bored"); place(); perk(); toast("You woke it up. It thinks you are friends now.");
+  }, true);
+  place(); perk();
   const xs = el("div", { className: "xs" }, p), real = rnd(4);
   for (let i = 0; i < 4; i++) {
     const x = el("button", { textContent: pick(["✕", "×", "✖", "x"]) }, xs);
@@ -333,8 +359,10 @@ function popup(title, text) {
 
 /* ---------- cookies ---------- */
 const NOUNS = ["Essential", "Non-essential", "Quite essential", "Emotional", "Raisin", "Tracking", "Backtracking", "Oatmeal", "Performance", "Interpretive dance", "Marketing", "Karaoke", "Legacy", "Haunted", "Load-bearing", "Dennis's"];
+let cookieVisits = 0;
 function cookies() {
   if ($("#cookies") || finished || Date.now() < cookieVaccine) return;
+  if (cookieVisits++) return popup("🍪 COOKIES, AGAIN", pick(["Just checking you still feel the same way about raisin.", "One of your 47 cookies has asked to speak with you.", "We ate your preferences. Please have some more."]));
   const c = el("div", { id: "cookies", className: "pop" }, document.body);
   el("h3", { textContent: "🍪 WE VALUE YOUR PRIVACY (at $0.0004)" }, c);
   el("p", { textContent: "We and our 1,847 partners, their partners, and a guy they met use cookies. Please review each one." }, c);
@@ -364,11 +392,13 @@ const KEVIN = ["Hi! I'm Kevin, your assistant!", "Have you tried having a differ
 function kevin() {
   if ($$(".kevin").length >= 6 || finished) return;
   const k = el("div", { className: "kevin" }, document.body), n = $$(".kevin").length;
-  k.style.right = (n - 1) * 55 % 600 + "px"; k.style.bottom = (n - 1) * 42 + "px";
+  k.style.right = (n - 1) * 55 % 600 + "px"; k.style.bottom = (n - 1) * 42 + 26 + "px";
   const top = el("div", { textContent: "💬 Kevin " + n + " " }, k);
   const log = el("div", { className: "log" }, k);
   const say = t => { el("div", { textContent: t }, log); while (log.children.length > 7) log.firstChild.remove(); };
   say(KEVIN[0]);
+  let nap; const doze = ms => { clearTimeout(nap); nap = setTimeout(() => k.contains(document.activeElement) ? doze(4000) : k.classList.add("nap"), ms); };
+  k.addEventListener("pointerenter", () => { clearTimeout(nap); k.classList.remove("nap"); }); k.addEventListener("pointerleave", () => doze(2500)); doze(8000);
   el("button", { textContent: "close Kevin", style: "font-size:9px" }, top).onclick = () => { say("Ow. I'll get my colleague."); kevin(); };
   const i = el("input", { type: "text", placeholder: "Ask Kevin" }, k);
   i.addEventListener("keydown", e => { if (e.key === "Enter" && i.value) { say("You: " + pick(["i love this website", "please send more popups", "kevin you are right"])); i.value = ""; setTimeout(() => say(pick(KEVIN)), 900); } });
@@ -566,7 +596,7 @@ $("#session").onclick = () => { left = Math.max(5, left - 10); toast("Extended b
 
 /* ---------- you win, allegedly ---------- */
 function queue() {
-  finished = true; $$(".ad,.kevin,.win,#cookies").forEach(e => e.remove());
+  finished = true; $$(".ad,.kevin,.win,.disaster,#stapley,#cookies").forEach(e => e.remove());
   const f = $("#final"); f.style.display = "block";
   el("h1", { textContent: "YOU ARE IN LINE" }, f); const n = el("div", { style: "font-size:80px" }, f); const s = el("p", {}, f);
   const steps = [4812, 311, 12, 3, 2, 1, 2, 3, 47, 46, 9, 1, 1, 1, 0]; let i = 0;
@@ -594,7 +624,7 @@ const FAQ = [["How do I log in?", "Yes."], ["How do I delete my account?", "You 
 FAQ.forEach(([q, a]) => { const d = el("div", { className: "faq" }, $("#faqs")); el("b", { textContent: "▼ " + q }, d); el("div", { textContent: a }, d); });
 $$(".faq").forEach((d, i, all) => d.onclick = () => { all.forEach(x => x.classList.remove("open")); all[(i + 1 + rnd(all.length - 1)) % all.length].classList.add("open"); });
 
-const LOAD = [[8, "Downloading more website..."], [35, "Compressing the comic sans..."], [62, "Asking Dennis..."], [99, "Nearly there!"], [99, "Nearly there!!"], [12, "Oops"], [48, "Pretending to do something..."], [130, "Overshot. Coming back."], [100, "Fine."]];
+const LOAD = [[8, "Dialing 555-DENNIS..."], [35, "SKREEEE KRRRRR BONG BONG BONG"], [62, "Negotiating with Dennis..."], [99, "Nearly there!"], [99, "Nearly there!!"], [12, "Somebody picked up the phone"], [48, "Pretending to do something..."], [130, "Overshot. Coming back."], [100, "Fine."]];
 let l = 0;
 (function load() {
   if (l === LOAD.length) {
@@ -608,5 +638,6 @@ let l = 0;
 })();
 </script>
 <script src="stuff.js"></script>
+<script src="nineties.js"></script>
 </body>
 </html>
